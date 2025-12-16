@@ -17,11 +17,15 @@ const templateCSS = `/* ==UserScript==
 // ==/UserScript==
 */`;
 
+await $`bunx --bun vite build`;
+await $`echo "${templateJS}" | cat - build/Enhanced.uc.js > temp && mv temp build/Enhanced.uc.js`;
+await $`echo "${templateCSS}" | cat - build/enhanced.css > temp && mv temp build/enhanced.css`;
+
 if (Bun.argv[2] == '--watch') {
 	const watcher = watch(import.meta.dir, async (event, filename) => {
 		console.log(`Detected ${event} in ${filename}`);
 
-		if(filename == 'build' || filename == 'node_modules' || filename == 'temp' || filename?.includes('.git')) return;
+		if (filename == 'build' || filename == 'node_modules' || filename == 'temp' || filename?.includes('.git')) return;
 
 		await $`bunx vite build`;
 		await $`echo "${templateJS}" | cat - build/Enhanced.uc.js > temp && mv temp build/Enhanced.uc.js`;
@@ -34,8 +38,4 @@ if (Bun.argv[2] == '--watch') {
 
 		process.exit(0);
 	});
-} else {
-	await $`bunx vite build`;
-	await $`echo "${templateJS}" | cat - build/Enhanced.uc.js > temp && mv temp build/Enhanced.uc.js`;
-	await $`echo "${templateCSS}" | cat - build/enhanced.css > temp && mv temp build/enhanced.css`;
 }
