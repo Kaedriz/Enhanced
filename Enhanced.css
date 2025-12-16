@@ -1,0 +1,335 @@
+/* ==UserScript==
+// @name           agent style sheet
+// @description    an example for @stylemode directive
+// @stylemode      agent_sheet
+// ==/UserScript==
+*/
+
+/** Status Bar */
+/* One at the bottom that displays website address to which links move you to */
+#statuspanel {
+	#statuspanel-label {
+		/* border-style: solid !important; */
+		border: 0px;
+		margin: var(--zen-mods-StatusBarEnhanced-marginAmount, 3px) !important;
+		border-radius: calc(var(--zen-border-radius) / 1.5) !important;
+		background: var(--zen-main-browser-background) !important;
+
+		color: var(--zen-mods-StatusBarEnhanced-customTextColor, initial) !important;
+	}
+
+	& #statuspanel-label {
+		background-size: 100vw 100vh !important;
+		background-position-y: calc(30px - 100vh) !important;
+		background-position-x: calc(-20px - var(--test)) !important;
+
+		filter: drop-shadow(0px 0px 5px var(--zen-colors-primary));
+		border: transparent !important;
+	}
+
+	&[sizelimit='true'] #statuspanel-label {
+		background-size: 100vw 100vh !important;
+		background-position-y: calc(30px - 100vh) !important;
+		background-position-x: right -5px !important;
+	}
+}
+
+/** Customization View */
+/* View, in which you can customize layout of Firefox/Zen's elements */
+
+#customization-container {
+	position: absolute !important;
+	z-index: 1 !important;
+	top: var(--content-top);
+	left: var(--content-left);
+	width: var(--content-width);
+	height: var(--content-height);
+
+	border-radius: var(--zen-border-radius) !important;
+	background: transparent !important;
+
+	& .panel-arrowcontent {
+		border: 0px !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+}
+
+#zen-sidebar-top-buttons {
+	padding: 3px 0 !important;
+
+	#zen-sidebar-top-buttons-customization-target {
+		border: 0px !important;
+		margin: 0px !important;
+		border-radius: var(--zen-border-radius) !important;
+	}
+}
+
+/* Makes top-left customizable area invisible when empty (except when in customize mode) */
+/* :root:not([customizing]):has(:not(#zen-sidebar-top-buttons-customization-target:has(toolbarpaletteitem))) #zen-sidebar-top-buttons { */
+/* :root:has(:not(#zen-sidebar-top-buttons-customization-target:has(toolbarpaletteitem))) #zen-sidebar-top-buttons { */
+:root:not([customizing]) #zen-sidebar-top-buttons:not(:has(.toolbarbutton-1)) {
+	height: 0px !important;
+	min-height: 0px !important;
+}
+
+#zen-sidebar-foot-buttons {
+	.zen-sidebar-action-button {
+		padding: var(--toolbarbutton-outer-padding) !important;
+	}
+}
+
+/* Fixes incorrect(?) property & variable used to separate bottom customizable area */
+#zen-sidebar-icons-wrapper {
+	padding-top: 0 !important;
+	margin-top: var(--zen-toolbox-padding);
+}
+
+/* Add outline to indicate area in which elements can be placed */
+:root[customizing] .customization-target:not(#zen-sidebar-top-buttons) {
+	outline: 2px dashed;
+	outline-offset: -2px;
+
+	border-radius: var(--zen-border-radius);
+
+	animation: color-animation 5s infinite linear alternate;
+}
+
+@keyframes color-animation {
+	from {
+		outline-color: rgb(163, 163, 39);
+	}
+	to {
+		outline-color: rgb(22, 21, 21);
+	}
+}
+
+/** Sidebar Panels */
+/* History, Bookmarks Side Panels etc. */
+/* Taken from https://github.com/rasyidrafi/zen-better-sidebar/tree/main */
+
+#sidebar {
+	border-radius: var(--border-radius-medium) !important;
+	overflow: hidden !important;
+	background: transparent !important;
+}
+
+#sidebar-box {
+	gap: 8px !important;
+	transform: translateX(0);
+	overflow: hidden;
+	margin-left: 0px !important;
+	margin-right: 2px !important;
+	box-shadow: none !important;
+	background: rgba(30, 30, 30, 0.5) !important;
+	backdrop-filter: blur(5px);
+}
+
+#sidebar-header {
+	background: transparent !important;
+	border-radius: var(--border-radius-medium);
+	transition: background 0.1s;
+	padding: 5px 8px !important;
+	border: none !important;
+}
+
+#sidebar-switcher-target {
+	background: transparent !important;
+	border: none !important;
+	padding: 0px !important;
+	margin: 0px !important;
+}
+
+#sidebar-header:hover {
+	background: var(--tab-hover-background-color) !important;
+}
+
+#sidebar-title {
+	opacity: 0.7;
+	font-weight: 600;
+	font-size: small;
+}
+
+#sidebar-icon {
+	display: none !important;
+}
+
+#sidebar-title {
+	padding: 0px !important;
+}
+
+#sidebar-close,
+#sidebar-spacer,
+#sidebar-throbber {
+	display: none !important;
+}
+
+#sidebar-switcher-arrow {
+	padding: var(--toolbarbutton-inner-padding) !important;
+	width: calc(2 * var(--toolbarbutton-inner-padding) + 16px) !important;
+	height: calc(2 * var(--toolbarbutton-inner-padding) + 16px) !important;
+}
+
+#sidebar-search-container {
+	padding: 0px !important;
+	gap: 5px !important;
+	margin-bottom: 8px !important;
+}
+
+#search-box {
+	--input-text-border-radius: var(--border-radius-medium) !important;
+	--input-text-border: none !important;
+	--input-text-background-color: light-dark(
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 8%, transparent),
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 12.5%, transparent)
+	) !important;
+	--focus-outline-color: transparent !important;
+	overflow: hidden !important;
+	border-radius: calc(var(--border-radius-medium) + 1px) !important;
+	--space-xxsmall: 5px !important;
+}
+
+#search-box:hover {
+	--input-text-background-color: light-dark(
+		rgba(0, 0, 0, 0.1),
+		light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2))
+	) !important;
+}
+
+#historyTree {
+	margin-top: -3px !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row {
+	border: 0px solid transparent !important;
+	border-radius: var(--border-radius-medium) !important;
+	margin-top: 3px !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(multicol, odd) {
+	background-color: transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(selected) {
+	background-color: var(--tab-selected-bgcolor, light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.12))) !important;
+	box-shadow: var(--tab-selected-shadow, 0 1px 1px 1px light-dark(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.1))) !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(hover) {
+	background-color: light-dark(rgba(0, 0, 0, 0.1), light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2)));
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(current, focus) {
+	outline: 0px solid transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(selected, current, focus) {
+	outline-color: transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-image(selected, focus),
+treechildren.sidebar-placesTreechildren::-moz-tree-twisty(selected, focus),
+treechildren.sidebar-placesTreechildren::-moz-tree-cell-text(selected, focus) {
+	color: var(--tab-selected-textcolor, light-dark(rgb(21, 20, 26), rgb(255, 255, 255))) !important;
+}
+
+treechildren::-moz-tree-image(selected),
+treechildren::-moz-tree-twisty(selected),
+treechildren::-moz-tree-cell-text(selected) {
+	color: var(--tab-selected-textcolor, light-dark(rgb(21, 20, 26), rgb(255, 255, 255))) !important;
+}
+
+treechildren::-moz-tree-cell-text {
+	color: var(--toolbox-textcolor-inactive) !important;
+}
+
+#sidebar-search-container {
+	padding: 0px !important;
+	gap: 5px !important;
+	margin-bottom: 8px !important;
+}
+
+#search-box {
+	--input-text-border-radius: var(--border-radius-medium) !important;
+	--input-text-border: none !important;
+	--input-text-background-color: light-dark(
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 8%, transparent),
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 12.5%, transparent)
+	) !important;
+	--focus-outline-color: transparent !important;
+	overflow: hidden !important;
+	border-radius: calc(var(--border-radius-medium) + 1px) !important;
+	--space-xxsmall: 5px !important;
+}
+
+#search-box:hover {
+	--input-text-background-color: light-dark(
+		rgba(0, 0, 0, 0.1),
+		light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2))
+	) !important;
+}
+
+#viewButton {
+	border-radius: var(--border-radius-medium) !important;
+	border: none !important;
+	padding: 5px 8px !important;
+	background-color: light-dark(
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 8%, transparent),
+		color-mix(in oklch, rgba(255, 255, 255, 0.8) 12.5%, transparent)
+	) !important;
+}
+
+#viewButton:hover {
+	background-color: light-dark(rgba(0, 0, 0, 0.1), light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2))) !important;
+}
+#viewButton .button-box {
+	gap: 5px !important;
+}
+
+#historyTree {
+	margin-top: -3px !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row {
+	border: 0px solid transparent !important;
+	color: white !important;
+	border-radius: var(--border-radius-medium) !important;
+	margin-top: 3px !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(multicol, odd) {
+	background-color: transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(selected) {
+	background-color: var(--tab-selected-bgcolor, light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.12))) !important;
+	box-shadow: var(--tab-selected-shadow, 0 1px 1px 1px light-dark(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.1))) !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(hover) {
+	background-color: light-dark(rgba(0, 0, 0, 0.1), light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2)));
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(current, focus) {
+	outline: 0px solid transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-row(selected, current, focus) {
+	outline-color: transparent !important;
+}
+
+treechildren.sidebar-placesTreechildren::-moz-tree-image(selected, focus),
+treechildren.sidebar-placesTreechildren::-moz-tree-twisty(selected, focus),
+treechildren.sidebar-placesTreechildren::-moz-tree-cell-text(selected, focus) {
+	color: var(--tab-selected-textcolor, light-dark(rgb(21, 20, 26), rgb(255, 255, 255))) !important;
+}
+
+treechildren::-moz-tree-image(selected),
+treechildren::-moz-tree-twisty(selected),
+treechildren::-moz-tree-cell-text(selected) {
+	color: var(--tab-selected-textcolor, light-dark(rgb(21, 20, 26), rgb(255, 255, 255))) !important;
+}
+
+treechildren::-moz-tree-cell-text {
+	color: var(--toolbox-textcolor-inactive) !important;
+}
