@@ -1,0 +1,22 @@
+{
+	"compilerOptions": {
+		"baseUrl": "./",
+		"paths": {
+			"chrome://userchromejs/content/uc_api.sys.mjs": [
+				"./node_modules/@types/fx-autoconfig/index.d.ts"
+			],
+			"@/*": [
+				"*"
+			],
+			"@components/*": [
+				"components/*"
+			],
+			"@utils/*": [
+				"utils/*"
+			],
+			"@modules/*": [
+				"modules/*"
+			],
+		}
+	}
+}

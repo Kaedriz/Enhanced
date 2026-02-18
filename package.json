@@ -4,11 +4,18 @@
 	"type": "module",
 	"scripts": {
 		"build": "bun run build.ts",
-		"build:watch": "bun run build.ts --watch"
+		"build:watch": "bun run build.ts --watch",
+		"browser": "rm -r -f ~/.cache/zen/819k6tqq.zen-extensions-test/startupCache && zen-browser -p zen-extensions-test",
+		"demo:build:watch": "bun run demo/demo_build.ts --watch",
+		"demo:dev": "bun demo/demo_serve.ts"
 	},
 	"devDependencies": {
+		"@iconify/json": "^2.2.419",
 		"@sveltejs/vite-plugin-svelte": "^6.2.1",
-		"@types/bun": "latest"
+		"@types/bun": "latest",
+		"fx-autoconfig": "git+https://github.com/MrOtherGuy/fx-autoconfig.git",
+		"svelte-dnd-action": "^0.9.69",
+		"unplugin-icons": "^22.5.0"
 	},
 	"peerDependencies": {
 		"typescript": "^5"
@@ -16,5 +23,8 @@
 	"dependencies": {
 		"svelte": "^5.46.0",
 		"vite": "^7.2.7"
+	},
+	"patchedDependencies": {
+		"svelte@5.46.0": "patches/svelte@5.46.0.patch"
 	}
 }

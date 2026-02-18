@@ -1,5 +1,13 @@
-import { debounce, waitForAttributeChange } from './utils/helpers';
-import { init } from './main';
+// @ts-ignore: Imported at runtime
+import * as UC_API from 'chrome://userchromejs/content/uc_api.sys.mjs';
+
+import SettingsPanel from '@/core/settings_panel';
+import { CoreFeatures } from '@/core/core_features';
+import { debounce } from '@utils/helpers';
+import type { Enhanced } from '@utils/_types';
+import { TabsSyncManager } from '@utils/tabs_manager';
+import { appStore } from '@utils/state_manager';
+import LoggerManager from '@utils/logger';
 
 function update_positions() {
 	Enhanced.window.width = window.innerWidth;
@@ -22,20 +30,11 @@ function update_positions() {
 	console.log(Enhanced);
 }
 
-const Enhanced = {
-	window: {
-		width: window.innerWidth,
-		height: window.innerHeight,
-	},
-	content: {
-		width: 0,
-		height: 0,
-		top: 0,
-		left: 0,
-	},
-};
+const Enhanced = appStore.getState();
 
 console.log('[Enhanced] Starting!');
+const Logger = new LoggerManager('Core');
+Logger.info('Starting!');
 
 const content = document.querySelector('#tabbrowser-tabbox');
 
@@ -43,50 +42,63 @@ const content = document.querySelector('#tabbrowser-tabbox');
 window.addEventListener('resize', debounce(update_positions));
 
 // Tab Preview position updater
-const tab_preview = document.querySelector('#tab-preview-panel');
-tab_preview.addEventListener('popuppositioned', () => {
-	const positions = tab_preview.getBoundingClientRect();
-	tab_preview.style.setProperty('--width', `${positions.width}px`);
-	tab_preview.style.setProperty('--height', `${positions.height}px`);
-	tab_preview.style.setProperty('--top', `${positions.top}px`);
-	tab_preview.style.setProperty('--left', `${positions.left}px`);
+const tab_preview = document.querySelector('#tab-preview-panel') as HTMLElement;
+if (tab_preview) {
+	tab_preview.addEventListener('popuppositioned', () => {
+		const positions = tab_preview.getBoundingClientRect();
+		tab_preview.style.setProperty('--width', `${positions.width}px`);
+		tab_preview.style.setProperty('--height', `${positions.height}px`);
+		tab_preview.style.setProperty('--top', `${positions.top}px`);
+		tab_preview.style.setProperty('--left', `${positions.left}px`);
+	});
+}
+
+UC_API.Runtime.startupFinished().then(async () => {
+	// Wait a bit for gBrowser to appear
+	await new Promise((res) => setTimeout(res, 2000));
+
+	// Only current workspace tabs
+	// gBrowser.tabs;
+
+	// Enhanced.workspaces = (await ZenWorkspacesStorage.getWorkspaces()).map((element: any) => {
+	// 	return {
+	// 		name: element.name,
+	// 		uuid: element.uuid,
+	// 		icon: element.icon,
+	// 		tabs: [],
+	// 	};
+	// });
+
+	// Enhanced.workspaces.forEach((workspace: any) => {
+	// 	const tabs = document.querySelectorAll(`zen-workspace[id=${workspace.uuid}] .tabbrowser-tab`);
+
+	// 	let tempTabs = [];
+	// 	tabs.forEach((tab) => {
+	// 		tempTabs.push({
+	// 			label: tab.label,
+	// 			url: tab._originalUrl,
+	// 			pinned: tab.pinned,
+	// 		});
+	// 	});
+
+	// 	// TODO: To be refactored inside tabs observer to sync tabs one by one, instead of all at one and being redundant
+	// 	appStore.setState((prevState) => {
+	// 		let tempWorkspaces = Enhanced.workspaces;
+
+	// 		Enhanced.workspaces.filter((workspace) => workspace.uuid == 'e0b9491a-f496-440e-a0dd-f19d911fb636').tabs = tempTabs;
+
+	// 		return { workspaces: tempWorkspaces };
+	// 	});
+	// });
+
+	console.log('Enhanced', Enhanced);
+	// console.log('🚀 ~ gBrowser.tabs:', gBrowser.tabs);
+
+	new CoreFeatures();
+
+	// Start observing tabs state
+	const tabsManager = new TabsSyncManager();
+	const settingsPanel = new SettingsPanel(Enhanced);
 });
-
-console.log('[Enhanced] Settings button!');
-const settings_button = document.createXULElement('toolbarbutton');
-settings_button.classList.add('subviewbutton');
-settings_button.label = 'Enhanced Settings';
-// settings_button.id = "appMenu-settings-button";
-settings_button.id = 'enhanced-settings-button';
-
-const settings_button_image = document.createXULElement('image');
-settings_button_image.label = 'Enhanced Settings';
-settings_button_image.classList.add('toolbarbutton-icon');
-settings_button.appendChild(settings_button_image);
-
-const settings_button_label = document.createXULElement('label');
-settings_button_label.setAttribute('crop', 'end');
-settings_button_label.setAttribute('flex', '1');
-settings_button_label.value = 'Enhanced Settings';
-settings_button_label.classList.add('toolbarbutton-text');
-settings_button.appendChild(settings_button_label);
-
-waitForAttributeChange(document.querySelector('#appMenu-popup'), 'hasbeenopened').then((element) => {
-	element.querySelector('#appMenu-settings-button').after(settings_button);
-	console.log('dziala??');
-});
-
-settings_button.addEventListener('click', () => {
-	console.log('Settings button clicked!');
-});
-
-const appWrapper = document.createElement('div');
-appWrapper.style.width = '300px';
-appWrapper.style.zIndex = '1000';
-appWrapper.style.position = 'absolute';
-appWrapper.id = '#AppWrapper';
-document.querySelector('#browser')!.appendChild(appWrapper);
-
-init(appWrapper);
 
 console.log('[Enhanced] End!');

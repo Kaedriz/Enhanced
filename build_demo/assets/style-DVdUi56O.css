@@ -1,0 +1,11 @@
+
+	.app.svelte-1kkrq9g {
+		z-index: 1000;
+		position: absolute;
+		overflow: auto;
+
+		width: 80%;
+		height: 80%;
+
+		background-color: rgb(87, 0, 0);
+	}
