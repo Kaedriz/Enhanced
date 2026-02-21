@@ -24,7 +24,6 @@ serve({
 		if (path === '/') path = '/index.html';
 
 		const asset = file(`${BASE_DIR}${path}`);
-		console.log('🚀 ~ asset:', asset);
 
 		if (await asset.exists()) {
 			const contentType = MIME_TYPES[extname(path)] || asset.type;
@@ -34,7 +33,10 @@ serve({
 		return new Response('Not Found', { status: 404 });
 	},
 
-	development: true
+	development: {
+		hmr: true,
+		console: true,
+	},
 });
 
 console.log(`Server listening on http://localhost:${PORT}`);

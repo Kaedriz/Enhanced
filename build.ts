@@ -1,4 +1,4 @@
-import { $, file } from 'bun';
+import { $ } from 'bun';
 import { watch } from 'fs';
 
 const templateJS = `// ==UserScript==
@@ -19,10 +19,6 @@ async function build() {
 	await $`bunx --bun vite build`;
 	await $`echo "${templateJS}" | cat - build/Enhanced.uc.js > temp && mv temp build/Enhanced.uc.js`;
 	await $`echo "${templateCSS}" | cat - build/enhanced.css > temp && mv temp build/enhanced.css`;
-
-	// Patch Svelte HTML template engine to allow it working in Chrome content
-	// const content = await file('build/Enhanced.uc.js').text();
-	// await file('build/Enhanced.uc.js').write(content.replace(/elem\.innerHTML = html\.replaceAll\("<!>", "<!---->"\)/g, 'elem.setHTMLUnsafe(html.replaceAll("<!>", "<!---->"))'));
 }
 
 try {
@@ -33,7 +29,14 @@ try {
 
 if (Bun.argv[2] == '--watch') {
 	const watcher = watch(import.meta.dir, { recursive: true }, async (event, filename) => {
-		if (filename?.includes('build/') || filename?.includes('node_modules') || filename == 'temp' || filename?.includes('.git')) return;
+		if (
+			filename?.includes('build/') ||
+			filename?.includes('build_demo/') ||
+			filename?.includes('node_modules') ||
+			filename == 'temp' ||
+			filename?.includes('.git')
+		)
+			return;
 
 		console.log(`${new Date().toLocaleTimeString()} Detected ${event} in ${filename}`);
 

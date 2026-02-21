@@ -13,7 +13,14 @@ try {
 
 if (Bun.argv[2] == '--watch') {
 	const watcher = watch(import.meta.dir.replace('/demo', ''), { recursive: true }, async (event, filename) => {
-		if (filename?.includes('build_demo/') || filename?.includes('node_modules') || filename == 'temp' || filename?.includes('.git')) return;
+		if (
+			filename?.includes('build_demo/') ||
+			filename?.includes('build/') ||
+			filename?.includes('node_modules') ||
+			filename == 'temp' ||
+			filename?.includes('.git')
+		)
+			return;
 
 		console.log(`${new Date().toLocaleTimeString()} Detected ${event} in ${filename}`);
 

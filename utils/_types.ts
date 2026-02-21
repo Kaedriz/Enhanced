@@ -20,4 +20,10 @@ export interface Enhanced {
 		}[];
 	}[];
 	essentials?: { name: string; url: string }[];
+	modules: {
+		name: string;
+		version: string;
+		enabled: boolean;
+		data: string;
+	}[];
 }

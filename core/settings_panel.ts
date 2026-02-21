@@ -47,6 +47,24 @@ export default class SettingsPanel {
 			console.log('Settings button clicked!');
 			if (!this.isOpen) {
 				this.render();
+				// 1. Create a sandbox with the same privileges as the browser window
+				let sandbox = Cu.Sandbox(window);
+
+				// 2. Map the 'window' object into the sandbox so the code can use it
+				sandbox.window = window;
+				sandbox.console = console;
+				sandbox.ChromeUtils = ChromeUtils;
+
+				window.testSandbox = sandbox;
+
+
+				let myCode = `window.document.querySelector('#enhanced-settings-button').addEventListener('mouseover', () => {
+					console.log('mouseover');
+				});
+				`
+
+				// 3. Execute
+				Cu.evalInSandbox(myCode, sandbox);
 			}
 			this.isOpen = !this.isOpen;
 		});
@@ -57,7 +75,7 @@ export default class SettingsPanel {
 		const appWrapper = document.createElement('div');
 		appWrapper.style.width = `${this.Enhanced.content.width}px`;
 		appWrapper.style.height = `${this.Enhanced.content.height}px`;
-		appWrapper.style.top = `${this.Enhanced.content.top}px`;
+		appWrapper.style.top = `${this.Enhanced.content.top}px`;``
 		appWrapper.style.left = `${this.Enhanced.content.left}px`;
 		appWrapper.style.display = 'flex';
 		appWrapper.style.justifyContent = 'center';

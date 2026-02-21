@@ -64,4 +64,19 @@ export const appStore = new SharedState<Enhanced>({
 	},
 	workspaces: [],
 	essentials: [],
+	modules: [
+		// Initialized modules for test, they should be loaded dynamically
+		{
+			name: 'test_module1',
+			version: '0.1.0',
+			enabled: false,
+			data: 'module1',
+		},
+		{
+			name: 'test_module2',
+			version: '0.1.0',
+			enabled: false,
+			data: 'module2',
+		},
+	],
 });
